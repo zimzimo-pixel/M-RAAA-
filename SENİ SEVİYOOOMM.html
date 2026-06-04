@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miraç'a Özel...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Merkezdeki Yazı Alanı */
+        .message-container {
+            text-align: center;
+            z-index: 10;
+            max-width: 80%;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 3.5rem;
+            text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d, 0 0 40px #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #ffb3c1;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            text-shadow: 0 0 5px rgba(255, 77, 109, 0.5);
+            font-weight: 500;
+            margin-bottom: 40px;
+        }
+
+        /* Buton Alanı */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: relative;
+            height: 60px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.3);
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            background-color: #ff758f;
+            transform: scale(1.1);
+            box-shadow: 0 0 25px #ff4d6d;
+        }
+
+        #noBtn {
+            background-color: #333;
+            color: #ccc;
+            position: absolute;
+            left: calc(50% + 15px); /* Başlangıçta Evet'in sağında dursun */
+        }
+
+        /* Arka Plandaki Kalpler */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: #ff4d6d;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            animation: floatUp 4s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(-105vh) translateX(var(--side-move)) scale(var(--size-factor));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="message-container" id="mainBox">
+        <h1>Miraç</h1>
+        <p id="mainText">Sana karşı duygular besliyorum, seni çoooookkk seviyorum, lütfen benimle çıkar mısın? ❤️</p>
+        
+        <div class="btn-container" id="btnContainer">
+            <button class="btn" id="yesBtn" onclick="accepted()">Evet</button>
+            <button class="btn" id="noBtn" onmouseover="flyAway()" onclick="flyAway()">Hayır</button>
+        </div>
+    </div>
+
+    <script>
+        let heartInterval = setInterval(createHeart, 120);
+
+        // Kalp Oluşturma Fonksiyonu
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            
+            const startLeft = Math.random() * 100;
+            const animationDuration = Math.random() * 3 + 3;
+            const sizeFactor = Math.random() * 1.6 + 0.6;
+            const sideMove = (Math.random() * 200 - 100) + 'px';
+
+            heart.style.left = startLeft + 'vw';
+            heart.style.animationDuration = animationDuration + 's';
+            heart.style.setProperty('--size-factor', sizeFactor);
+            heart.style.setProperty('--side-move', sideMove);
+            
+            heart.style.transform = `rotate(${Math.random() * 40 - 20}deg)`;
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, animationDuration * 1000);
+        }
+
+        // Hayır butonunun kaçma fonksiyonu
+        function flyAway() {
+            const noBtn = document.getElementById('noBtn');
+            // Butonu sayfada rastgele bir yere ışınla
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Evet butonuna basıldığında olacaklar
+        function accepted() {
+            // Kaçan hayır butonunu ve eski buton alanını tamamen gizle
+            document.getElementById('noBtn').style.display = 'none';
+            document.getElementById('btnContainer').style.display = 'none';
+            
+            // Yazıyı güncelle
+            document.getElementById('mainText').innerHTML = "Oleyyy! Seni çok ama çok seviyorum! İyi ki varsın! 🥰❤️✨";
+            
+            // Kalp yağmurunu çılgınlar gibi hızlandır
+            clearInterval(heartInterval);
+            heartInterval = setInterval(createHeart, 30); // Çok daha yoğun kalp yağmuru
+        }
+    </script>
+</body>
+</html>
